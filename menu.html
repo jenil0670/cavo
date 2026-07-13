@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu | CAVO Urban Tribe Cafe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@100..900&amp;family=Manrope:wght@200..800&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline-variant": "#55433c",
+            "outline": "#a38c84",
+            "tertiary-fixed-dim": "#c8c6c5",
+            "on-error-container": "#ffdad6",
+            "surface-bright": "#393939",
+            "tertiary": "#c8c6c5",
+            "on-secondary-container": "#392700",
+            "primary-fixed": "#ffdbce",
+            "inverse-primary": "#974726",
+            "on-secondary": "#412d00",
+            "surface-container": "#1f2020",
+            "on-tertiary-fixed-variant": "#474746",
+            "surface": "#131313",
+            "tertiary-fixed": "#e5e2e1",
+            "primary-fixed-dim": "#ffb599",
+            "tertiary-container": "#929090",
+            "primary-container": "#d57752",
+            "primary": "#ffb599",
+            "on-tertiary-fixed": "#1c1b1b",
+            "on-secondary-fixed": "#271900",
+            "on-primary-fixed-variant": "#793010",
+            "surface-container-high": "#2a2a2a",
+            "surface-tint": "#ffb599",
+            "error": "#ffb4ab",
+            "on-primary-fixed": "#370e00",
+            "inverse-on-surface": "#303030",
+            "error-container": "#93000a",
+            "secondary": "#f7bd48",
+            "surface-container-highest": "#353535",
+            "surface-dim": "#131313",
+            "surface-variant": "#353535",
+            "secondary-container": "#ba880f",
+            "on-error": "#690005",
+            "secondary-fixed": "#ffdea6",
+            "on-surface": "#e4e2e1",
+            "on-secondary-fixed-variant": "#5d4200",
+            "surface-container-low": "#1b1c1c",
+            "inverse-surface": "#e4e2e1",
+            "on-tertiary": "#313030",
+            "on-surface-variant": "#dbc1b8",
+            "on-primary-container": "#4f1700",
+            "on-tertiary-container": "#2a2a2a",
+            "background": "#131313",
+            "surface-container-lowest": "#0e0e0e",
+            "on-background": "#e4e2e1",
+            "on-primary": "#5a1c00",
+            "secondary-fixed-dim": "#f7bd48"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "24px",
+            "container-max": "1280px",
+            "margin-mobile": "16px",
+            "unit": "8px",
+            "margin-desktop": "64px"
+          },
+          "fontFamily": {
+            "label-sm": ["Space Grotesk"],
+            "body-md": ["Manrope"],
+            "body-lg": ["Manrope"],
+            "headline-md": ["Anybody"],
+            "headline-lg": ["Anybody"],
+            "display-lg": ["Anybody"],
+            "headline-lg-mobile": ["Anybody"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+            "display-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+            "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #131313;
+      color: #e4e2e1;
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .stone-texture {
+      background-image: url("https://www.transparenttextures.com/patterns/dark-matter.png");
+      background-blend-mode: overlay;
+    }
+
+    .rim-light {
+      box-shadow: inset 0 0 0 1px rgba(184, 134, 11, 0.1);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .rim-light:hover {
+      box-shadow: inset 0 0 0 1px rgba(184, 134, 11, 0.4);
+      border-color: rgba(184, 134, 11, 0.5);
+    }
+
+    .tribal-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, #ba880f 50%, transparent 100%);
+      position: relative;
+      margin: 2rem 0;
+    }
+
+    .tribal-divider::after {
+      content: '✦';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #131313;
+      padding: 0 1rem;
+      color: #ba880f;
+      font-size: 1.2rem;
+    }
+
+    .cave-gradient {
+      background: radial-gradient(circle at 50% 50%, rgba(204, 112, 75, 0.08) 0%, transparent 70%);
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .nav-active {
+      text-decoration: underline;
+      text-underline-offset: 8px;
+      text-decoration-thickness: 2px;
+    }
+  </style>
+</head>
+<body class="dark selection:bg-primary-container/30">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-md">
+  <nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+    <!-- Logo & Title -->
+    <a href="index.html" class="flex items-center gap-4 hover:opacity-90 transition-opacity">
+      <img alt="CAVO Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlp0OfivAEqCzjQCDed0MuTFq9MF_4Lq3URvCGIyrvCjPWgrMnAtqTihfnvlcWuDFfB-1kSiUncfdKjY3lZ1pp2p3yXiXrhE4gwMtg75nxczyNUI_UuQwIiN-xcyKfv8j8QZWFCCCzInhCy84G-Sluu5sPJrxZ9KCryXj6iGrfQZoGbm4tsE9jTtnQ2z5cK2QI9hKV33E4sc8gVma1daKDpVKOmN15EAbgu-yNZ4BG69osUgap5pKD2iYGrN5dPHkPF_g"/>
+      <span class="font-display-lg text-display-lg text-primary-container tracking-tighter hidden sm:block">CAVO</span>
+    </a>
+    
+    <!-- Desktop Links -->
+    <div class="hidden md:flex items-center gap-8">
+      <a id="nav-home" class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-sm font-label-sm uppercase tracking-widest" href="index.html">Home</a>
+      <a id="nav-story" class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-sm font-label-sm uppercase tracking-widest" href="story.html">Story</a>
+      <a id="nav-menu" class="text-primary font-bold border-b-2 border-primary pb-1 text-label-sm font-label-sm uppercase tracking-widest" href="menu.html">Menu</a>
+      <a id="nav-location" class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-sm font-label-sm uppercase tracking-widest" href="location.html">Location</a>
+      <a id="nav-events" class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-sm font-label-sm uppercase tracking-widest" href="events.html">Events</a>
+      <a id="nav-contact" class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-sm font-label-sm uppercase tracking-widest" href="contact.html">Contact</a>
+    </div>
+    
+    <!-- CTA Button & Hamburger -->
+    <div class="flex items-center gap-4">
+      <a href="contact.html" class="hidden sm:inline-block bg-primary text-on-primary px-6 py-2 font-headline-md text-label-sm uppercase tracking-widest hover:bg-primary-container transition-all active:scale-95 duration-150 rounded-sm">
+        Book Now
+      </a>
+      <button id="mobile-menu-toggle" class="md:hidden text-primary focus:outline-none p-2" aria-label="Toggle Menu">
+        <span class="material-symbols-outlined text-3xl">menu</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 z-45 bg-surface/98 backdrop-blur-lg flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-300 md:hidden">
+  <!-- Close Button -->
+  <button id="mobile-menu-close" class="absolute top-6 right-6 text-primary p-2" aria-label="Close Menu">
+    <span class="material-symbols-outlined text-3xl">close</span>
+  </button>
+  <!-- Logo -->
+  <div class="font-display-lg text-display-lg text-primary-container tracking-tighter mb-4">CAVO</div>
+  <!-- Links -->
+  <a id="mob-nav-home" class="text-on-surface-variant hover:text-primary transition-colors text-2xl uppercase tracking-widest font-label-sm" href="index.html">Home</a>
+  <a id="mob-nav-story" class="text-on-surface-variant hover:text-primary transition-colors text-2xl uppercase tracking-widest font-label-sm" href="story.html">Story</a>
+  <a id="mob-nav-menu" class="text-primary font-bold text-2xl uppercase tracking-widest font-label-sm" href="menu.html">Menu</a>
+  <a id="mob-nav-location" class="text-on-surface-variant hover:text-primary transition-colors text-2xl uppercase tracking-widest font-label-sm" href="location.html">Location</a>
+  <a id="mob-nav-events" class="text-on-surface-variant hover:text-primary transition-colors text-2xl uppercase tracking-widest font-label-sm" href="events.html">Events</a>
+  <a id="mob-nav-contact" class="text-on-surface-variant hover:text-primary transition-colors text-2xl uppercase tracking-widest font-label-sm" href="contact.html">Contact</a>
+  <!-- CTA Button -->
+  <a href="contact.html" class="mt-4 bg-primary text-on-primary px-8 py-3 font-headline-md text-label-sm uppercase tracking-widest hover:bg-primary-container transition-all active:scale-95 duration-150 rounded-sm">
+    Book Now
+  </a>
+</div>
+<main class="relative">
+<div class="absolute inset-0 cave-gradient pointer-events-none"></div>
+<section class="relative pt-20 pb-12 px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<span class="text-secondary font-label-sm text-label-sm uppercase tracking-widest block mb-4">Curation of the Depths</span>
+<h1 class="text-display-lg font-display-lg text-on-surface mb-6">Our Menu</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+          Explore a selection of flavors forged in silence and served in light. Each creation is a tribute to primal traditions and refined urban tastes.
+        </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-20">
+<div class="lg:col-span-12">
+<div class="stone-texture bg-surface-container-high p-8 lg:p-12 border border-outline-variant/30 relative overflow-hidden group">
+<div class="flex flex-col md:flex-row items-center gap-12">
+<div class="w-full md:w-1/2 aspect-video overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A macro close-up of a signature 'Cave Mocha' served in a hand-carved stone mug. The espresso surface is swirling with deep dark chocolate and a hint of warm copper-colored spice dusting. The background is a dim, atmospheric cafe setting with warm ochre rim lighting hitting the edge of the stone mug, emphasizing its raw, tactile texture. High-contrast and sophisticated tribal-minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCD_Qin8xYWGoBwwfPUg9bv5hB0bkKOK3VilGGNIQwrMbssZtF1UvGTdAvfWy59CxWsygeapY5m3kr6O8kTPCPJL7OFmW5RsoD0dpbOZH5trFrw7f52ZXvxNhDhtKvDmo6nXKzKoFIhWQZYgQ7CfHA28zKKUc5tUrJlPwEDjTVURcPq7ZbBoEkaUBxHMYFAcMOgI9kzBIJKRWLOzOChnIFxBcjiJAi4pMvWvOU-bRFEvmo-KJs65Hv_Og"/>
+</div>
+<div class="w-full md:w-1/2">
+<div class="flex items-center gap-4 mb-4">
+<span class="bg-secondary/20 text-secondary px-3 py-1 text-label-sm font-label-sm uppercase tracking-tighter">Signature</span>
+<div class="h-[1px] flex-grow bg-outline-variant"></div>
+</div>
+<h2 class="text-display-lg font-display-lg text-primary-container mb-4">Cave Mocha</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant mb-6 italic">
+                  "The heart of the tribe. Double-shot volcanic espresso, raw dark cacao, infused with smoky desert spices and topped with a copper-dusted froth."
+                </p>
+<div class="flex items-center justify-between">
+<span class="text-headline-md font-headline-md text-secondary">$8.50</span>
+<button class="border border-secondary text-secondary px-8 py-3 font-headline-md text-label-sm uppercase tracking-widest hover:bg-secondary hover:text-surface transition-all">Order Ritual</button>
+</div>
+</div>
+</div>
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-9xl">volcano</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-gutter">
+<div class="space-y-8">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">coffee</span>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">Tribal Brews</h3>
+</div>
+<div class="tribal-divider"></div>
+<div class="space-y-10">
+<div class="group cursor-default">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-headline-md font-headline-md text-primary-container group-hover:text-primary transition-colors">Obsidian Roast</h4>
+<span class="text-body-md font-body-md text-outline">$5.50</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">Pure, single-origin long black with notes of smoke and dark cherry.</p>
+</div>
+<div class="group cursor-default">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-headline-md font-headline-md text-primary-container group-hover:text-primary transition-colors">Ochre Latte</h4>
+<span class="text-body-md font-body-md text-outline">$6.50</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">Smooth steamed milk with golden turmeric and roasted almond undertones.</p>
+</div>
+<div class="group cursor-default">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-headline-md font-headline-md text-primary-container group-hover:text-primary transition-colors">Stone-Press Cold</h4>
+<span class="text-body-md font-body-md text-outline">$7.00</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">12-hour immersion brew served over a single crystalline ice sphere.</p>
+</div>
+</div>
+</div>
+<div class="space-y-8">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">spa</span>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">Ancient Infusions</h3>
+</div>
+<div class="tribal-divider"></div>
+<div class="space-y-10">
+<div class="group cursor-default">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-headline-md font-headline-md text-primary-container group-hover:text-primary transition-colors">Sage &amp; Ember</h4>
+<span class="text-body-md font-body-md text-outline">$6.00</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">Charred sage leaves steeped with wildflower honey and wild mountain herbs.</p>
+</div>
+<div class="group cursor-default">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-headline-md font-headline-md text-primary-container group-hover:text-primary transition-colors">Basalt Chai</h4>
+<span class="text-body-md font-body-md text-outline">$6.50</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">Heavy black tea leaf blended with raw peppercorn and crushed cardamom.</p>
+</div>
+<div class="group cursor-default">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-headline-md font-headline-md text-primary-container group-hover:text-primary transition-colors">Desert Rose</h4>
+<span class="text-body-md font-body-md text-outline">$6.00</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">Delicate white tea base with sun-dried rose petals and vanilla bean pods.</p>
+</div>
+</div>
+</div>
+<div class="space-y-8">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">flatware</span>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">Earthen Bites</h3>
+</div>
+<div class="tribal-divider"></div>
+<div class="space-y-10">
+<div class="group cursor-default">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-headline-md font-headline-md text-primary-container group-hover:text-primary transition-colors">Basalt Toast</h4>
+<span class="text-body-md font-body-md text-outline">$12.00</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">Activated charcoal sourdough topped with whipped goat cheese and roasted beet.</p>
+</div>
+<div class="group cursor-default">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-headline-md font-headline-md text-primary-container group-hover:text-primary transition-colors">Tribe Salad</h4>
+<span class="text-body-md font-body-md text-outline">$14.50</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">Ancient grains, charred kale, pomegranate seeds, and a tahini-earth dressing.</p>
+</div>
+<div class="group cursor-default">
+<div class="flex justify-between items-baseline mb-2">
+<h4 class="text-headline-md font-headline-md text-primary-container group-hover:text-primary transition-colors">Fossilized Figs</h4>
+<span class="text-body-md font-body-md text-outline">$9.00</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant">Caramelized figs stuffed with walnut and served on a warm slate platter.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-low py-20 overflow-hidden stone-texture">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12">
+<div>
+<h2 class="text-display-lg font-display-lg text-on-surface mb-2">Visual Tasting</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant">The craft behind the ritual.</p>
+</div>
+<a class="text-secondary font-label-sm text-label-sm uppercase tracking-widest hover:underline flex items-center gap-2 mb-2" href="#">
+            View Full Gallery <span class="material-symbols-outlined">arrow_right_alt</span>
+</a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-gutter">
+<div class="aspect-square bg-surface-variant overflow-hidden group rim-light">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A minimalist overhead shot of an earthen ceramic plate holding a single charred fig dessert, drizzled with dark honey. The plate sits on a raw black stone surface. Warm side lighting from a single candle creates deep shadows, embodying a primal yet sophisticated aesthetic. Colors of dark charcoal, warm honey gold, and deep fig purple dominate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU-uXT1ZswaBm7jMjo-xABm7kn3ieH80ohDx_C3gLSiBdM-Y51xH_JxtaoJtLI7QqMRR_yOZPPpA8d8HITe6RNBmHkLXqqsnw1W0mElVlH0-DSdCybA3lvleAPIzWIRonwue3Z8VaHUwS6qe3kcwhtvPetDsR3GNRHaTrXtj4OUvmKxHyUf8sczE2E33C4E3jR4iKdSpH2efNksajZMf1fMBqfJerkLDlcXMA_KHxt8-XAha9mVmMaNw"/>
+</div>
+<div class="aspect-square bg-surface-variant overflow-hidden group rim-light">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close-up of a barista's hands pouring creamy latte art into a dark matte ceramic cup. The setting is dim, with light catching only the steam and the precise movement of the hands. The barista wears a subtle, tribal-patterned leather apron. The atmosphere is intimate and focused, a high-end urban cafe experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjYQtlqFeqgmsQmkp-s2-XPwu-EZ59sfy43cdtlnTmQC6syo--m7djGihUME7a5R21yoAnHqt9uooZrjgM9SquSkm24wBRJ2KdEfLN-_REOY4UBkAb1vWc98hNkY0UC1dQe0vAIyh3jk5TU3B9E2M54QB0mz1iEleV98IBH23me4RtmLGw5vG-BL8jO2SUIwrBE9aIQjxcoRbbxcwbKgOb1uTzo5ctvLRh4Oc9ILNA0m6lvjBh5LOgyQ"/>
+</div>
+<div class="aspect-square bg-surface-variant overflow-hidden group rim-light">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="An artistic view of a row of premium glass chemistry-style tea infusers on a dark wood bar. Inside, colorful dried botanical tea leaves are swirling in hot water. The lighting is low-key, highlighting the vibrant colors of the tea against the dark, textured interior wall of a cave-themed cafe. Minimalist and refined." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj_HccFdVXE3vINty7olGeWiZ9Ayic2JjvDuL1pz7ASX3Kr09w0GfWRl0dMU0b2rE54HBYbTVzo5r4UqT_TFhoRm8iTmxctVU23dOhzoRhy60nMots5m1YUgusbdnpEoH-oRsQzIh6a8qk5vn866vIQ4Ks384bu5qscXMv48PRDTVBKUgnAElgDQ9VaKT7QwTLRng4T_ww9PIZUtP5NRh1TJDh8fRdbUqjeX5IXOp5l8RX3DATwcfUeg"/>
+</div>
+<div class="aspect-square bg-surface-variant overflow-hidden group rim-light">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A wide-angle interior shot of a dark-themed cafe with walls textured like a natural cavern. Warm amber light glows from hidden floor-level LEDs, reflecting off polished dark stone floors. Minimalist furniture with copper accents is arranged in private clusters. The space feels exclusive, ancient, and deeply calming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS7bFxdrhNKkd55R3WL5aaCMmrCiQQ2KRmFe-jqEmQ67Y2CGvZ3QnOao9xSs64vHF1VWFwBUS19zeczWKIfo5GOr1JbNNu3i6pXGpXKT7R3JBcRZ0rosllofSVNYQV6D_DUNek7Bmrr0_eO47GcuJt615-p7SYqQ1u5MJ6PtA0w-stjloMFso0hD_0g_LNMJ7IkwVl8ymdCpJzeg9oTBGM4qtNXoD3GsyGqkUrAPlv51LF1XzH8PImfA"/>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface-container-lowest full-width py-12 border-t border-outline-variant/50 relative z-10">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Logo & Info -->
+    <div class="space-y-6">
+      <div class="flex items-center gap-4">
+        <img alt="CAVO Logo Footer" class="h-12 w-auto grayscale brightness-150" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9_oZHVXk1XYLMXPWQDoXog67C3M0LzaqiG3LG0BOQHevJwev34u8Mj1orz0s35RH5U8bUTNKHyR30ckSJs7yFWACbTLFNb_e2WB6tqcgIb6HIQRS9-EJYTI8XNc1g2YtcTzXrawbdaVFhSwd7MaMFBblSuVaONI--QIIl8_V2umWEFuKzNqbmarkO8vmc8Wt9M4PbKF32wzzt6zpEYeqzOSOAR4TnLvM6b8jF00dCxvUEU0hHt6r0QOA5RbGOE0vLB4o"/>
+        <span class="font-display-lg text-headline-lg text-primary-container">CAVO</span>
+      </div>
+      <p class="text-label-sm font-label-sm text-on-tertiary-fixed-variant">
+        URBAN TRIBE CAFE<br/>
+        42 Primal Way, Urban District<br/>
+        Neo Lagos, 101233
+      </p>
+    </div>
+    
+    <!-- Quick Links -->
+    <div class="flex flex-col gap-4">
+      <h4 class="font-headline-md text-headline-md uppercase text-secondary">The Journey</h4>
+      <nav class="flex flex-col gap-2">
+        <a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md" href="index.html">Home</a>
+        <a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md" href="story.html">Story</a>
+        <a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md" href="menu.html">Menu</a>
+        <a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md" href="location.html">Location</a>
+        <a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md" href="events.html">Events</a>
+        <a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md" href="contact.html">Contact</a>
+      </nav>
+    </div>
+    
+    <!-- Mailing List & Socials -->
+    <div class="space-y-6">
+      <h4 class="font-headline-md text-headline-md uppercase text-secondary">Stay Tuned</h4>
+      <div class="relative">
+        <input class="w-full bg-transparent border-b border-secondary/50 py-3 text-label-sm font-label-sm uppercase placeholder:text-on-surface-variant/40 focus:outline-none focus:border-primary transition-colors" placeholder="JOIN THE MAILING LIST" type="email"/>
+        <button class="absolute right-0 bottom-3" aria-label="Subscribe">
+          <span class="material-symbols-outlined text-primary">arrow_forward</span>
+        </button>
+      </div>
+      <div class="flex gap-4">
+        <a class="w-10 h-10 flex items-center justify-center rim-light hover:scale-110 duration-200 transition-all rounded-sm" href="#" aria-label="Instagram">
+          <img alt="Instagram" class="w-5 h-5 invert opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKhldtlXfoHldi10kA3MnyoHLc5cxeBXxa1h7Gu3bEK1jsqURt9mOuedwybXHlOqdN_E37KeUZZgmKTZnNeI6uBNulrexVHapRoE6glaZ-tpFJLHj1KDUJn9K3Z2NJlp2VT5a3cFGScZ8W5K5WxJHlI29RNr6kxaI-CINE0crebz104PFOsrPkya3pb75iUQ0juJrbvDeu1iJaNrJ4uWu4QAX8rAOwE0Hzlta-2jaaEgghoNdIVA4fhA"/>
+        </a>
+        <a class="w-10 h-10 flex items-center justify-center rim-light hover:scale-110 duration-200 transition-all rounded-sm" href="#" aria-label="Facebook">
+          <img alt="Facebook" class="w-5 h-5 invert opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5mXCxTeuPo8Mxq2NLslQrzqXGs7h-QYowPAAF5EonrqEKn1MAQJoPoH6ZewOLUdarK6XnhgHr07otjENhXNJKVGRWawo7ycFoqX44m9jVOB7quwMFvYznvZhgzCxBimbKhK4hgJduGcP-wo5_NPOCEjXKxId1Hw1rkcrBC1RBYmODFF5OxfYLhzN2ZWxajeNT5vix3PAuWg4TboRHni9fqP-Z_ByUiuO0zdlDSYNZ4Vs-7EJm2S7iZA"/>
+        </a>
+        <a class="w-10 h-10 flex items-center justify-center rim-light hover:scale-110 duration-200 transition-all rounded-sm" href="#" aria-label="Twitter">
+          <img alt="Twitter" class="w-5 h-5 invert opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0amGAFtLgnnUfANyltqEOr9APsL8O5ddOJbwhsD_-so8jnyMsRNfIhH2zQXeyVwBvMv28-kxp_Bl4pAbfDgh0iyCkO2G5qfXAJ7Ta3omzA_V3Vvzynk4VLJwJjtgXHZbrNjEiCPiLP4x-z9hXiu3P4y5LX8rOUAswRrSA_znYP_hDDHaaLLq9L89-iEQ7Ur1f9b2r0PcToilHh6eKONtYpXQeDnmtYljAeq0xbQUnZJWlTgjY7tCxXw"/>
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mt-12 pt-8 border-t border-outline-variant/20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+    <span class="text-label-sm font-label-sm text-on-tertiary-fixed-variant">Â© 2026 CAVO Urban Tribe Cafe. All rights reserved.</span>
+    <div class="flex gap-8">
+      <a class="text-label-sm font-label-sm text-on-tertiary-fixed-variant hover:text-primary" href="#">Privacy Policy</a>
+      <a class="text-label-sm font-label-sm text-on-tertiary-fixed-variant hover:text-primary" href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const observerOptions = {
+        threshold: 0.1
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('opacity-100', 'translate-y-0');
+            entry.target.classList.remove('opacity-0', 'translate-y-10');
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('section > div').forEach(el => {
+        el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+        observer.observe(el);
+      });
+    });
+  </script>
+<!-- Mobile Navigation Handler -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (toggleBtn && closeBtn && mobileMenu) {
+      toggleBtn.addEventListener('click', () => {
+        mobileMenu.classList.remove('translate-x-full');
+        mobileMenu.classList.add('translate-x-0');
+      });
+      closeBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+        mobileMenu.classList.remove('translate-x-0');
+      });
+      // Close menu on link click
+      const links = mobileMenu.querySelectorAll('a');
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('translate-x-full');
+          mobileMenu.classList.remove('translate-x-0');
+        });
+      });
+    }
+  });
+</script>
+1</html>

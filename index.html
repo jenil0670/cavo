@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CAVO | Enter the Tribe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@100..900&amp;family=Manrope:wght@200..800&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#55433c",
+                        "outline": "#a38c84",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#393939",
+                        "tertiary": "#c8c6c5",
+                        "on-secondary-container": "#392700",
+                        "primary-fixed": "#ffdbce",
+                        "inverse-primary": "#974726",
+                        "on-secondary": "#412d00",
+                        "surface-container": "#1f2020",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "surface": "#131313",
+                        "tertiary-fixed": "#e5e2e1",
+                        "primary-fixed-dim": "#ffb599",
+                        "tertiary-container": "#929090",
+                        "primary-container": "#d57752",
+                        "primary": "#ffb599",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "on-secondary-fixed": "#271900",
+                        "on-primary-fixed-variant": "#793010",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-tint": "#ffb599",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed": "#370e00",
+                        "inverse-on-surface": "#303030",
+                        "error-container": "#93000a",
+                        "secondary": "#f7bd48",
+                        "surface-container-highest": "#353535",
+                        "surface-dim": "#131313",
+                        "surface-variant": "#353535",
+                        "secondary-container": "#ba880f",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#ffdea6",
+                        "on-surface": "#e4e2e1",
+                        "on-secondary-fixed-variant": "#5d4200",
+                        "surface-container-low": "#1b1c1c",
+                        "inverse-surface": "#e4e2e1",
+                        "on-tertiary": "#313030",
+                        "on-surface-variant": "#dbc1b8",
+                        "on-primary-container": "#4f1700",
+                        "on-tertiary-container": "#2a2a2a",
+                        "background": "#131313",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-background": "#e4e2e1",
+                        "on-primary": "#5a1c00",
+                        "secondary-fixed-dim": "#f7bd48"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Space Grotesk", "sans-serif"],
+                        "body-md": ["Manrope", "sans-serif"],
+                        "body-lg": ["Manrope", "sans-serif"],
+                        "headline-md": ["Anybody", "sans-serif"],
+                        "headline-lg": ["Anybody", "sans-serif"],
+                        "display-lg": ["Anybody", "sans-serif"],
+                        "headline-lg-mobile": ["Anybody", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .stone-texture {
+            background-image: url("https://www.transparenttextures.com/patterns/dark-matter.png");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(19,19,19,0.3) 0%, rgba(19,19,19,0.95) 90%, rgba(19,19,19,1) 100%);
+        }
+        .rim-light {
+            box-shadow: inset 0 0 0 1px rgba(184, 134, 11, 0.2);
+            transition: all 0.3s ease;
+        }
+        .rim-light:hover {
+            box-shadow: inset 0 0 0 1px rgba(204, 112, 75, 0.6);
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        .tribal-separator {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, #CC704B 50%, transparent 100%);
+            opacity: 0.3;
+        }
+        
+        /* Custom loader spin animation */
+        @keyframes custom-spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-custom-spin {
+            animation: custom-spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+        }
+        
+        /* Scroll Sequence custom transition styles */
+        .scroll-text-overlay {
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+            will-change: opacity, transform;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container font-body-md overflow-x-hidden">
+<!-- Loader Overlay -->
+<div id="loader-overlay" class="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center transition-opacity duration-700">
+  <div class="relative flex flex-col items-center">
+    <!-- Primal / Tribal rotating loading ring -->
+    <div class="w-20 h-20 rounded-full border-2 border-outline-variant/30 border-t-primary-container animate-custom-spin mb-8"></div>
+    <!-- CAVO Brand Logo -->
+    <div class="font-display-lg text-5xl md:text-6xl text-primary-container tracking-tighter mb-2 uppercase animate-pulse">CAVO</div>
+    <div class="text-label-sm font-label-sm uppercase tracking-widest text-on-surface-variant/60">Entering the Tribe...</div>
+    <!-- Loading Percentage -->
+    <div id="loader-percentage" class="mt-4 font-headline-md text-secondary text-2xl">0%</div>
+  </div>
+</div>
+
+<!-- TopNavBar -->
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30 shadow-md">
+  <nav class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+    <!-- Logo & Title -->
+    <a href="index.html" class="flex items-center gap-4 hover:opacity-90 transition-opacity">
+      <img alt="CAVO Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlp0OfivAEqCzjQCDed0MuTFq9MF_4Lq3URvCGIyrvCjPWgrMnAtqTihfnvlcWuDFfB-1kSiUncfdKjY3lZ1pp2p3yXiXrhE4gwMtg75nxczyNUI_UuQwIiN-xcyKfv8j8QZWFCCCzInhCy84G-Sluu5sPJrxZ9KCryXj6iGrfQZoGbm4tsE9jTtnQ2z5cK2QI9hKV33E4sc8gVma1daKDpVKOmN15EAbgu-yNZ4BG69osUgap5pKD2iYGrN5dPHkPF_g"/>
+      <span class="font-display-lg text-display-lg text-primary-container tracking-tighter hidden sm:block">CAVO</span>
+    </a>
+    
+    <!-- Desktop Links -->
+    <div class="hidden md:flex items-center gap-8">
+      <a id="nav-home" class="text-primary font-bold border-b-2 border-primary pb-1 text-label-sm font-label-sm uppercase tracking-widest" href="index.html">Home</a>
+      <a id="nav-story" class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-sm font-label-sm uppercase tracking-widest" href="story.html">Story</a>
+      <a id="nav-menu" class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-sm font-label-sm uppercase tracking-widest" href="menu.html">Menu</a>
+      <a id="nav-location" class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-sm font-label-sm uppercase tracking-widest" href="location.html">Location</a>
+      <a id="nav-events" class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-sm font-label-sm uppercase tracking-widest" href="events.html">Events</a>
+      <a id="nav-contact" class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-sm font-label-sm uppercase tracking-widest" href="contact.html">Contact</a>
+    </div>
+    
+    <!-- CTA Button & Hamburger -->
+    <div class="flex items-center gap-4">
+      <a href="contact.html" class="hidden sm:inline-block bg-primary text-on-primary px-6 py-2 font-headline-md text-label-sm uppercase tracking-widest hover:bg-primary-container transition-all active:scale-95 duration-150 rounded-sm">
+        Book Now
+      </a>
+      <button id="mobile-menu-toggle" class="md:hidden text-primary focus:outline-none p-2" aria-label="Toggle Menu">
+        <span class="material-symbols-outlined text-3xl">menu</span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 z-45 bg-surface/98 backdrop-blur-lg flex flex-col items-center justify-center gap-8 translate-x-full transition-transform duration-300 md:hidden">
+  <!-- Close Button -->
+  <button id="mobile-menu-close" class="absolute top-6 right-6 text-primary p-2" aria-label="Close Menu">
+    <span class="material-symbols-outlined text-3xl">close</span>
+  </button>
+  <!-- Logo -->
+  <div class="font-display-lg text-display-lg text-primary-container tracking-tighter mb-4">CAVO</div>
+  <!-- Links -->
+  <a id="mob-nav-home" class="text-primary font-bold text-2xl uppercase tracking-widest font-label-sm" href="index.html">Home</a>
+  <a id="mob-nav-story" class="text-on-surface-variant hover:text-primary transition-colors text-2xl uppercase tracking-widest font-label-sm" href="story.html">Story</a>
+  <a id="mob-nav-menu" class="text-on-surface-variant hover:text-primary transition-colors text-2xl uppercase tracking-widest font-label-sm" href="menu.html">Menu</a>
+  <a id="mob-nav-location" class="text-on-surface-variant hover:text-primary transition-colors text-2xl uppercase tracking-widest font-label-sm" href="location.html">Location</a>
+  <a id="mob-nav-events" class="text-on-surface-variant hover:text-primary transition-colors text-2xl uppercase tracking-widest font-label-sm" href="events.html">Events</a>
+  <a id="mob-nav-contact" class="text-on-surface-variant hover:text-primary transition-colors text-2xl uppercase tracking-widest font-label-sm" href="contact.html">Contact</a>
+  <!-- CTA Button -->
+  <a href="contact.html" class="mt-4 bg-primary text-on-primary px-8 py-3 font-headline-md text-label-sm uppercase tracking-widest hover:bg-primary-container transition-all active:scale-95 duration-150 rounded-sm">
+    Book Now
+  </a>
+</div>
+
+<!-- Scroll Sequence Container -->
+<section id="scroll-sequence-container" class="relative h-[400vh] bg-background">
+  <!-- Sticky Canvas Wrapper -->
+  <div class="sticky top-0 left-0 w-full h-screen overflow-hidden flex items-center justify-center z-10">
+    <canvas id="scroll-canvas" class="w-full h-full object-cover"></canvas>
+    
+    <!-- Cover/Gradients to blend canvas with dark surrounding UI -->
+    <div class="absolute top-0 left-0 w-full h-40 bg-gradient-to-b from-[#131313] to-transparent pointer-events-none z-20"></div>
+    <div class="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-[#131313] to-transparent pointer-events-none z-20"></div>
+    <div class="absolute inset-0 stone-texture z-20"></div>
+    
+    <!-- Text Overlays -->
+    <!-- Slide 1: Enter the Tribe -->
+    <div id="overlay-1" class="scroll-text-overlay absolute inset-0 flex flex-col items-center justify-center text-center px-margin-mobile max-w-4xl mx-auto z-30 opacity-100 transform translate-y-0">
+      <h1 class="font-display-lg text-display-lg md:text-8xl text-on-surface mb-6 uppercase tracking-tight leading-none">
+        Enter the <span class="text-primary-container">Tribe</span>
+      </h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10 opacity-90">
+        A sanctuary of stone and soul in the heart of the city. Escape the steel and glass to rediscover the primal warmth of the Earth.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="contact.html" class="w-full sm:w-auto bg-primary-container text-on-primary-container px-10 py-4 font-headline-md uppercase tracking-widest hover:bg-primary transition-colors duration-300 text-center">
+          Book your Cave
+        </a>
+        <a href="menu.html" class="w-full sm:w-auto border border-secondary text-secondary px-10 py-4 font-headline-md uppercase tracking-widest hover:bg-secondary/10 transition-colors duration-300 text-center">
+          Explore the Menu
+        </a>
+      </div>
+    </div>
+
+    <!-- Slide 2: Ancient Aesthetics -->
+    <div id="overlay-2" class="scroll-text-overlay absolute inset-0 flex flex-col items-center justify-center text-center px-margin-mobile max-w-4xl mx-auto z-30 opacity-0 pointer-events-none transform translate-y-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full border border-outline-variant/30 mb-6">
+        <span class="material-symbols-outlined text-primary text-sm">temple_hindu</span>
+        <span class="text-label-sm font-label-sm uppercase tracking-widest text-primary">Sanctuary</span>
+      </div>
+      <h2 class="font-headline-lg text-headline-lg md:text-6xl uppercase text-on-surface mb-6 leading-none">Ancient Aesthetics</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+        Every texture is hand-carved, every shadow intentional. We've replaced the sterile hum of the city with a resonant silence.
+      </p>
+    </div>
+
+    <!-- Slide 3: Hand-Carved Details -->
+    <div id="overlay-3" class="scroll-text-overlay absolute inset-0 flex flex-col items-center justify-center text-center px-margin-mobile max-w-4xl mx-auto z-30 opacity-0 pointer-events-none transform translate-y-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full border border-outline-variant/30 mb-6">
+        <span class="material-symbols-outlined text-secondary text-sm">texture</span>
+        <span class="text-label-sm font-label-sm uppercase tracking-widest text-secondary">Details</span>
+      </div>
+      <h2 class="font-headline-lg text-headline-lg md:text-6xl uppercase text-on-surface mb-6 leading-none">The Primal Lounge</h2>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
+        Indulge in ambient copper lighting and raw mountain botanicals, surrounded by hand-carved basalt walls.
+      </p>
+    </div>
+  </div>
+</section>
+<div class="tribal-separator my-8"></div>
+<!-- The Cave Experience -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/5 blur-3xl rounded-full"></div>
+<div class="relative rounded-lg overflow-hidden border border-outline-variant/30">
+<img alt="Interior View" class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1dyEQAJ5h8Y3pjpragexGQbjhxvFmejnAzT8RRddU_6mOeTa2eSKAQkKGNHoJwsFdgTcRIdtmZN2OuEo1j6UUU6wG9_gzfJEcdMOlJCaqloAfpxvQw0eVzWDG_SihI6Cmckma0TLsc-6WPqXte9viG5Kwvhro9J1benVe5CVWr_pyGQ__tGf4OsRdEAijzBrQkyEFxIpTj8Y29KZFJSvS0Y-FyRR80DmiuJwInAkqkX2d0MXl0Fx_nHWwTkUs7MUZ-14"/>
+<div class="absolute inset-0 stone-texture"></div>
+</div>
+<div class="absolute -bottom-8 -right-8 w-48 h-48 border border-outline-variant/50 hidden md:block"></div>
+</div>
+<div class="space-y-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary text-sm">temple_hindu</span>
+<span class="text-label-sm font-label-sm uppercase tracking-widest text-primary">Discovery</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg md:text-5xl uppercase text-on-surface">The Cave Experience</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    Designed as a subterranean ritual space, CAVO is where ancient aesthetics meet urban sophistication. Every texture is hand-carved, every shadow intentional. We've replaced the sterile hum of the city with a resonant silence, creating an environment that invites deep conversation and curated leisure.
+                </p>
+<ul class="space-y-4">
+<li class="flex items-center gap-4 text-on-surface">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">texture</span>
+<span class="font-label-sm uppercase">Hand-Carved Basalt Walls</span>
+</li>
+<li class="flex items-center gap-4 text-on-surface">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">light_mode</span>
+<span class="font-label-sm uppercase">Ambient Copper Lighting</span>
+</li>
+<li class="flex items-center gap-4 text-on-surface">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-label-sm uppercase">Lush Jungle Foliage</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Signature Brews (Bento Grid) -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg uppercase mb-4">Tribal Alchemies</h2>
+<p class="font-body-md text-on-surface-variant">Our signature elixirs crafted with rare botanicals and precision roasting.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="md:col-span-2 rim-light p-8 flex flex-col justify-between h-[400px] relative overflow-hidden bg-surface-container">
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md uppercase text-secondary mb-2">The Ochre Origin</h3>
+<p class="max-w-md text-on-surface-variant">A dark-roasted blend with notes of smoked cocoa, toasted oak, and earthy spices. Sourced from high-altitude volcanic soil.</p>
+</div>
+<div class="relative z-10 flex justify-between items-end">
+<span class="text-display-lg font-display-lg opacity-20">01</span>
+<button class="bg-primary/10 border border-primary/30 text-primary px-6 py-2 text-label-sm uppercase hover:bg-primary hover:text-on-primary transition-all">Select Blend</button>
+</div>
+<div class="absolute -right-20 -bottom-20 w-64 h-64 bg-secondary/5 blur-3xl"></div>
+</div>
+<!-- Card 2 -->
+<div class="rim-light p-8 flex flex-col justify-between h-[400px] bg-surface-container">
+<div>
+<h3 class="font-headline-md text-headline-md uppercase text-secondary mb-2">Basalt Brew</h3>
+<p class="text-on-surface-variant">12-hour cold drip filtered through limestone for a clean, mineral finish.</p>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-display-lg font-display-lg opacity-20">02</span>
+<span class="material-symbols-outlined text-4xl text-primary-container">water_drop</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="rim-light p-8 flex flex-col justify-between h-[400px] bg-surface-container">
+<div>
+<h3 class="font-headline-md text-headline-md uppercase text-secondary mb-2">Copper Latte</h3>
+<p class="text-on-surface-variant">Infused with turmeric and raw mountain honey, topped with a dash of gold dust.</p>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-display-lg font-display-lg opacity-20">03</span>
+<span class="material-symbols-outlined text-4xl text-primary-container">local_cafe</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="md:col-span-2 rim-light p-8 flex flex-col justify-between h-[400px] relative bg-surface-container">
+<div>
+<h3 class="font-headline-md text-headline-md uppercase text-secondary mb-2">Sacred Matcha</h3>
+<p class="max-w-md text-on-surface-variant">Ceremonial grade stone-ground green tea whisked with creamy oat milk and a touch of agave nectar.</p>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-display-lg font-display-lg opacity-20">04</span>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-primary/20 text-primary text-[10px] font-label-sm uppercase rounded">Organic</span>
+<span class="px-3 py-1 bg-primary/20 text-primary text-[10px] font-label-sm uppercase rounded">Vegan</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Map/Location Teaser -->
+<section class="relative h-[500px] w-full overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A cinematic night-time view of a modern urban street featuring a hidden cave-like entrance illuminated by warm glowing lanterns. The architecture is a blend of dark rough stone and sleek copper lines. The mood is exclusive and atmospheric, with deep shadows and soft amber lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBfDCbijYAJs9nYMLJfnFS_89PCQDsin3m2ToYpZBO3o6_lkw4OvcJljKtVTbMirIyS_CtbEmFEGWrC6nIIzxssEWCWRS7aHR4ekAgTi8e7pPwmeyf9FortjhW5jrVqC-LmMjXwZGpOFV_RbOOUWXuAfKMzQju33KBCCW_9ESKTk3na8Zp4RQPWxSWvkSvjapXsDqn-AYq6cmaYUEX8esgewpNusmvAJ_n16Cj-7my22FwQ7s1kByCTfg')"></div>
+<div class="absolute inset-0 bg-black/60 backdrop-blur-[2px]"></div>
+<div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-margin-mobile">
+<span class="material-symbols-outlined text-secondary text-5xl mb-4">location_on</span>
+<h2 class="font-headline-lg text-headline-lg uppercase mb-4">Find the Entrance</h2>
+<p class="text-body-lg text-on-surface-variant max-w-md mb-8">Located in the hidden alleyways of the Central District. Look for the copper torch.</p>
+<div class="w-full max-w-lg h-32 bg-surface/40 border border-outline-variant/30 backdrop-blur-md rounded-lg flex items-center justify-center cursor-pointer hover:bg-surface/60 transition-colors" data-location="Cairo" style="">
+<span class="font-label-sm uppercase tracking-widest">View on Map</span>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest full-width py-12 border-t border-outline-variant/50 relative z-10">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <!-- Logo & Info -->
+    <div class="space-y-6">
+      <div class="flex items-center gap-4">
+        <img alt="CAVO Logo Footer" class="h-12 w-auto grayscale brightness-150" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9_oZHVXk1XYLMXPWQDoXog67C3M0LzaqiG3LG0BOQHevJwev34u8Mj1orz0s35RH5U8bUTNKHyR30ckSJs7yFWACbTLFNb_e2WB6tqcgIb6HIQRS9-EJYTI8XNc1g2YtcTzXrawbdaVFhSwd7MaMFBblSuVaONI--QIIl8_V2umWEFuKzNqbmarkO8vmc8Wt9M4PbKF32wzzt6zpEYeqzOSOAR4TnLvM6b8jF00dCxvUEU0hHt6r0QOA5RbGOE0vLB4o"/>
+        <span class="font-display-lg text-headline-lg text-primary-container">CAVO</span>
+      </div>
+      <p class="text-label-sm font-label-sm text-on-tertiary-fixed-variant">
+        URBAN TRIBE CAFE<br/>
+        42 Primal Way, Urban District<br/>
+        Neo Lagos, 101233
+      </p>
+    </div>
+    
+    <!-- Quick Links -->
+    <div class="flex flex-col gap-4">
+      <h4 class="font-headline-md text-headline-md uppercase text-secondary">The Journey</h4>
+      <nav class="flex flex-col gap-2">
+        <a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md" href="index.html">Home</a>
+        <a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md" href="story.html">Story</a>
+        <a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md" href="menu.html">Menu</a>
+        <a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md" href="location.html">Location</a>
+        <a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md" href="events.html">Events</a>
+        <a class="text-on-tertiary-fixed-variant hover:text-primary transition-colors text-body-md" href="contact.html">Contact</a>
+      </nav>
+    </div>
+    
+    <!-- Mailing List & Socials -->
+    <div class="space-y-6">
+      <h4 class="font-headline-md text-headline-md uppercase text-secondary">Stay Tuned</h4>
+      <div class="relative">
+        <input class="w-full bg-transparent border-b border-secondary/50 py-3 text-label-sm font-label-sm uppercase placeholder:text-on-surface-variant/40 focus:outline-none focus:border-primary transition-colors" placeholder="JOIN THE MAILING LIST" type="email"/>
+        <button class="absolute right-0 bottom-3" aria-label="Subscribe">
+          <span class="material-symbols-outlined text-primary">arrow_forward</span>
+        </button>
+      </div>
+      <div class="flex gap-4">
+        <a class="w-10 h-10 flex items-center justify-center rim-light hover:scale-110 duration-200 transition-all rounded-sm" href="#" aria-label="Instagram">
+          <img alt="Instagram" class="w-5 h-5 invert opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKhldtlXfoHldi10kA3MnyoHLc5cxeBXxa1h7Gu3bEK1jsqURt9mOuedwybXHlOqdN_E37KeUZZgmKTZnNeI6uBNulrexVHapRoE6glaZ-tpFJLHj1KDUJn9K3Z2NJlp2VT5a3cFGScZ8W5K5WxJHlI29RNr6kxaI-CINE0crebz104PFOsrPkya3pb75iUQ0juJrbvDeu1iJaNrJ4uWu4QAX8rAOwE0Hzlta-2jaaEgghoNdIVA4fhA"/>
+        </a>
+        <a class="w-10 h-10 flex items-center justify-center rim-light hover:scale-110 duration-200 transition-all rounded-sm" href="#" aria-label="Facebook">
+          <img alt="Facebook" class="w-5 h-5 invert opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5mXCxTeuPo8Mxq2NLslQrzqXGs7h-QYowPAAF5EonrqEKn1MAQJoPoH6ZewOLUdarK6XnhgHr07otjENhXNJKVGRWawo7ycFoqX44m9jVOB7quwMFvYznvZhgzCxBimbKhK4hgJduGcP-wo5_NPOCEjXKxId1Hw1rkcrBC1RBYmODFF5OxfYLhzN2ZWxajeNT5vix3PAuWg4TboRHni9fqP-Z_ByUiuO0zdlDSYNZ4Vs-7EJm2S7iZA"/>
+        </a>
+        <a class="w-10 h-10 flex items-center justify-center rim-light hover:scale-110 duration-200 transition-all rounded-sm" href="#" aria-label="Twitter">
+          <img alt="Twitter" class="w-5 h-5 invert opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0amGAFtLgnnUfANyltqEOr9APsL8O5ddOJbwhsD_-so8jnyMsRNfIhH2zQXeyVwBvMv28-kxp_Bl4pAbfDgh0iyCkO2G5qfXAJ7Ta3omzA_V3Vvzynk4VLJwJjtgXHZbrNjEiCPiLP4x-z9hXiu3P4y5LX8rOUAswRrSA_znYP_hDDHaaLLq9L89-iEQ7Ur1f9b2r0PcToilHh6eKONtYpXQeDnmtYljAeq0xbQUnZJWlTgjY7tCxXw"/>
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="mt-12 pt-8 border-t border-outline-variant/20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+    <span class="text-label-sm font-label-sm text-on-tertiary-fixed-variant">Â© 2026 CAVO Urban Tribe Cafe. All rights reserved.</span>
+    <div class="flex gap-8">
+      <a class="text-label-sm font-label-sm text-on-tertiary-fixed-variant hover:text-primary" href="#">Privacy Policy</a>
+      <a class="text-label-sm font-label-sm text-on-tertiary-fixed-variant hover:text-primary" href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+<!-- Micro-interaction script -->
+<script>
+        document.querySelectorAll('.rim-light').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Simple Fade-in Observer
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+
+<!-- Scroll Sequence Engine -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('scroll-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      
+      const frameCount = 198;
+      const preloadedImages = [];
+      let loadedCount = 0;
+      let currentFrameIndex = -1;
+
+      // Image paths (frames named ezgif-frame-001.jpg through ezgif-frame-198.jpg)
+      const getFramePath = index => {
+          const formattedIndex = String(index).padStart(3, '0');
+          return `assets/scroll-sequence/ezgif-frame-${formattedIndex}.jpg`;
+      };
+
+      const loaderOverlay = document.getElementById('loader-overlay');
+      const loaderPercentage = document.getElementById('loader-percentage');
+
+      // Draw image inside canvas keeping aspect ratio (similar to object-fit: cover)
+      function drawImageProp(ctx, img, x, y, w, h, offsetX, offsetY) {
+          if (arguments.length === 2) {
+              x = y = 0;
+              w = ctx.canvas.width;
+              h = ctx.canvas.height;
+          }
+          offsetX = typeof offsetX === "number" ? offsetX : 0.5;
+          offsetY = typeof offsetY === "number" ? offsetY : 0.5;
+          if (offsetX < 0) offsetX = 0;
+          if (offsetY < 0) offsetY = 0;
+          if (offsetX > 1) offsetX = 1;
+          if (offsetY > 1) offsetY = 1;
+
+          var iw = img.width,
+              ih = img.height,
+              r = Math.min(w / iw, h / ih),
+              nw = iw * r,
+              nh = ih * r,
+              cx, cy, cw, ch, ar = 1;
+
+          if (nw < w) ar = w / nw;                             
+          if (Math.abs(ar - 1) < 1e-14 && nh < h) ar = h / nh;
+          nw *= ar;
+          nh *= ar;
+
+          cw = iw / (nw / w);
+          ch = ih / (nh / h);
+
+          cx = (iw - cw) * offsetX;
+          cy = (ih - ch) * offsetY;
+
+          if (cx < 0) cx = 0;
+          if (cy < 0) cy = 0;
+          if (cw > iw) cw = iw;
+          if (ch > ih) ch = ih;
+
+          ctx.drawImage(img, cx, cy, cw, ch,  x, y, w, h);
+      }
+
+      function resizeCanvas() {
+          const dpr = window.devicePixelRatio || 1;
+          canvas.width = canvas.clientWidth * dpr;
+          canvas.height = canvas.clientHeight * dpr;
+          
+          if (currentFrameIndex >= 0 && preloadedImages[currentFrameIndex]) {
+              drawImageProp(ctx, preloadedImages[currentFrameIndex]);
+          }
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+
+      function updateFrame() {
+          const container = document.getElementById('scroll-sequence-container');
+          if (!container) return;
+          
+          const rect = container.getBoundingClientRect();
+          const scrollTop = -rect.top;
+          const scrollHeight = rect.height - window.innerHeight;
+          
+          let fraction = scrollTop / scrollHeight;
+          fraction = Math.max(0, Math.min(1, fraction));
+          
+          const frameIndex = Math.min(
+              frameCount - 1,
+              Math.floor(fraction * frameCount)
+          );
+          
+          if (frameIndex !== currentFrameIndex) {
+              currentFrameIndex = frameIndex;
+              if (preloadedImages[currentFrameIndex] && preloadedImages[currentFrameIndex].complete) {
+                  drawImageProp(ctx, preloadedImages[currentFrameIndex]);
+              }
+          }
+          
+          updateOverlays(fraction);
+      }
+
+      function updateOverlays(fraction) {
+          const overlay1 = document.getElementById('overlay-1');
+          const overlay2 = document.getElementById('overlay-2');
+          const overlay3 = document.getElementById('overlay-3');
+
+          function getOpacityAndTransform(fraction, startFadeIn, endFadeIn, startFadeOut, endFadeOut) {
+              let opacity = 0;
+              let translateY = 20;
+              let pointerEvents = 'none';
+              
+              if (fraction >= startFadeIn && fraction <= endFadeOut) {
+                  if (fraction < endFadeIn) {
+                      const p = (fraction - startFadeIn) / (endFadeIn - startFadeIn);
+                      opacity = p;
+                      translateY = 20 * (1 - p);
+                  } else if (fraction > startFadeOut) {
+                      const p = (fraction - startFadeOut) / (endFadeOut - startFadeOut);
+                      opacity = 1 - p;
+                      translateY = -20 * p;
+                  } else {
+                      opacity = 1;
+                      translateY = 0;
+                      pointerEvents = 'auto';
+                  }
+              } else if (fraction < startFadeIn) {
+                  opacity = 0;
+                  translateY = 20;
+              } else {
+                  opacity = 0;
+                  translateY = -20;
+              }
+              
+              return { opacity, translateY, pointerEvents };
+          }
+          
+          if (overlay1) {
+              const o1 = getOpacityAndTransform(fraction, -0.05, 0.0, 0.20, 0.28);
+              overlay1.style.opacity = o1.opacity;
+              overlay1.style.transform = `translateY(${o1.translateY}px)`;
+              overlay1.style.pointerEvents = o1.pointerEvents;
+          }
+          
+          if (overlay2) {
+              const o2 = getOpacityAndTransform(fraction, 0.32, 0.40, 0.54, 0.62);
+              overlay2.style.opacity = o2.opacity;
+              overlay2.style.transform = `translateY(${o2.translateY}px)`;
+              overlay2.style.pointerEvents = o2.pointerEvents;
+          }
+          
+          if (overlay3) {
+              const o3 = getOpacityAndTransform(fraction, 0.66, 0.74, 0.86, 0.94);
+              overlay3.style.opacity = o3.opacity;
+              overlay3.style.transform = `translateY(${o3.translateY}px)`;
+              overlay3.style.pointerEvents = o3.pointerEvents;
+          }
+      }
+
+      // Preload images dynamically
+      let isStarted = false;
+      for (let i = 1; i <= frameCount; i++) {
+          const img = new Image();
+          img.src = getFramePath(i);
+          img.onload = () => {
+              loadedCount++;
+              const progress = Math.round((loadedCount / frameCount) * 100);
+              if (loaderPercentage) loaderPercentage.innerText = `${progress}%`;
+              
+              if (loadedCount === frameCount && !isStarted) {
+                  isStarted = true;
+                  setTimeout(() => {
+                      if (loaderOverlay) {
+                          loaderOverlay.classList.add('opacity-0');
+                          setTimeout(() => {
+                              loaderOverlay.style.display = 'none';
+                          }, 700);
+                      }
+                      resizeCanvas();
+                      updateFrame();
+                  }, 300);
+              }
+          };
+          img.onerror = () => {
+              loadedCount++;
+              if (loadedCount === frameCount && !isStarted) {
+                  isStarted = true;
+                  if (loaderOverlay) {
+                      loaderOverlay.style.display = 'none';
+                  }
+                  resizeCanvas();
+                  updateFrame();
+              }
+          };
+          preloadedImages.push(img);
+      }
+
+      window.addEventListener('scroll', () => {
+          requestAnimationFrame(updateFrame);
+      });
+  });
+</script>
+
+<!-- Mobile Navigation Handler -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (toggleBtn && closeBtn && mobileMenu) {
+      toggleBtn.addEventListener('click', () => {
+        mobileMenu.classList.remove('translate-x-full');
+        mobileMenu.classList.add('translate-x-0');
+      });
+      closeBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+        mobileMenu.classList.remove('translate-x-0');
+      });
+      // Close menu on link click
+      const links = mobileMenu.querySelectorAll('a');
+      links.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('translate-x-full');
+          mobileMenu.classList.remove('translate-x-0');
+        });
+      });
+    }
+  });
+</script>
+</html>

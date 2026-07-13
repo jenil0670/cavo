@@ -1,0 +1,12 @@
+*.zip
+stitch_cavo_urban_tribe_website/
+stitch_cavo_urban_tribe_website (1)/
+stitch_cavo_urban_tribe_website (2)/
+stitch_cavo_urban_tribe_website (3)/
+stitch_cavo_urban_tribe_website (4)/
+stitch_cavo_urban_tribe_website (5)/
+stitch_cavo_urban_tribe_website (6)/
+.git/
+node_modules/
+.DS_Store
+Thumbs.db
